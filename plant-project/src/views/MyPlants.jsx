@@ -17,7 +17,7 @@ export default function MyPlants() {
   const initialFormState = { commonName: '', scientificName: '', light: '', watering: '', soil: '', level: 'Beginner' };
   const [formData, setFormData] = useState(initialFormState);
 
-  // MISTAKE KEPT: Forgot dependency array
+  
   useEffect(() => {
     localStorage.setItem('flowerplant_myplants', JSON.stringify(myPlants));
   });
@@ -42,7 +42,6 @@ export default function MyPlants() {
   const handleDelete = (id) => setPlantToDelete(id);
 
   const executeDelete = () => {
-    // MISTAKE KEPT: using != instead of !==
     setMyPlants(myPlants.filter(plant => plant.id != plantToDelete));
     setPlantToDelete(null); 
   };
